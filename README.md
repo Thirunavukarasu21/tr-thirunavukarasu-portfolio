@@ -1,14 +1,14 @@
-# Cybersecurity Portfolio — T.R Thirunavukarasu
+# T.R. Thirunavukarasu — Portfolio
 
-A modern, interactive resume/portfolio built with **React.js**, **Tailwind CSS**, and **Vite**.
+A responsive portfolio for a **Full-Stack Developer | AI Engineer**, built with **React.js**, **Tailwind CSS**, and **Vite**.
 
 ## Features
 
-- **Responsive** layout (mobile-friendly)
-- **Animated skill bars** for technical skills
-- **Interactive project cards** with hover effects
-- **Section navigation** (desktop) for quick jumps
-- **Resume (PDF)** link to download your resume
+- **Responsive** layout with active section navigation and a mobile menu
+- **Dark and light themes**
+- **Resume-based** skills, experience, projects, achievements, and education
+- **Resume (PDF)** download using the latest uploaded resume
+- **Subtle gradients**, glass-style cards, and reduced-motion support
 
 ## Run locally
 
@@ -92,8 +92,8 @@ Use **Vercel** or **Netlify** if you want a custom domain and automatic deploys 
 
 ## Customize
 
-- **Project links**: Update the `link` prop in the `ProjectCard` components in `src/App.jsx` (currently `#`) with your GitHub or live demo URLs.
-- **Location**: Currently set to "Tamil Nadu, India"; change in the header section if needed.
+- **Portfolio content and profile links**: Update the data and profile link constants in `src/App.jsx`.
+- **Resume**: Replace `public/resume.pdf` to update the downloadable resume.
 
 # My Portfolio
 Built with Vite and Tailwind CSS
