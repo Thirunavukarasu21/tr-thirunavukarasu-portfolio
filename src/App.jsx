@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
+  SiD3,
+  SiFastapi,
+  SiFlask,
+  SiGooglegemini,
+  SiJavascript,
+  SiJsonwebtokens,
+  SiMongodb,
+  SiPython,
+  SiReact,
+  SiSqlite,
+} from 'react-icons/si';
+import {
   faArrowDown,
   faArrowUpRightFromSquare,
   faAward,
@@ -18,7 +30,6 @@ import {
   faGraduationCap,
   faLaptopCode,
   faLocationDot,
-  faPhone,
   faSchool,
   faServer,
   faShoppingBasket,
@@ -26,6 +37,83 @@ import {
   faChartLine,
 } from '@fortawesome/free-solid-svg-icons';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+
+function RestApiIcon() {
+  return (
+    <svg className="custom-tech-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 7h10M7 17h10M7 7v10M17 7v10" />
+      <circle cx="7" cy="7" r="2.5" />
+      <circle cx="17" cy="7" r="2.5" />
+      <circle cx="7" cy="17" r="2.5" />
+      <circle cx="17" cy="17" r="2.5" />
+    </svg>
+  );
+}
+
+function SarvamAiIcon() {
+  return (
+    <svg className="custom-tech-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 10v4m4-8v12m4-15v18m4-13v8m4-5v2" />
+    </svg>
+  );
+}
+
+function SmolVlmIcon() {
+  return (
+    <svg className="custom-tech-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="m18.5 3 .7 1.8L21 5.5l-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />
+    </svg>
+  );
+}
+
+function TwilioOtpIcon() {
+  return (
+    <svg className="custom-tech-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5.5h14A2.5 2.5 0 0 1 21.5 8v8a2.5 2.5 0 0 1-2.5 2.5h-5l-4.5 3v-3H5A2.5 2.5 0 0 1 2.5 16V8A2.5 2.5 0 0 1 5 5.5Z" />
+      <circle cx="8" cy="12" r="1" />
+      <circle cx="12" cy="12" r="1" />
+      <circle cx="16" cy="12" r="1" />
+    </svg>
+  );
+}
+
+const projectTechnologyIcons = {
+  'D3.js': SiD3,
+  FastAPI: SiFastapi,
+  Flask: SiFlask,
+  'Gemini API': SiGooglegemini,
+  'Google Gemini': SiGooglegemini,
+  JavaScript: SiJavascript,
+  JWT: SiJsonwebtokens,
+  MongoDB: SiMongodb,
+  Python: SiPython,
+  React: SiReact,
+  'REST APIs': RestApiIcon,
+  'Sarvam AI': SarvamAiIcon,
+  SmolVLM: SmolVlmIcon,
+  SQLite: SiSqlite,
+  'Twilio OTP': TwilioOtpIcon,
+};
+
+const projectTechnologyColors = {
+  'D3.js': '#f9a03c',
+  FastAPI: '#009688',
+  Flask: 'var(--text)',
+  'Gemini API': '#8e75b2',
+  'Google Gemini': '#8e75b2',
+  JavaScript: '#f0db4f',
+  JWT: '#d63aff',
+  MongoDB: '#47a248',
+  Python: '#3776ab',
+  React: '#61dafb',
+  'REST APIs': 'var(--accent-strong)',
+  'Sarvam AI': 'var(--accent-strong)',
+  SmolVLM: 'var(--accent-strong)',
+  SQLite: '#0f80cc',
+  'Twilio OTP': '#f22f46',
+};
 
 const navigation = [
   ['home', 'Home'],
@@ -90,6 +178,7 @@ const experience = [
     role: 'IT Applications & Database Intern',
     period: 'December 2025 – January 2026',
     location: 'Chennai, India',
+    linkedinUrl: 'https://lnkd.in/p/gBbRBxEp',
     details: [
       'Developed SQL queries for relational databases and supported compliance reporting.',
       'Maintained internal enterprise applications and resolved production issues.',
@@ -101,6 +190,7 @@ const experience = [
     role: 'Enterprise Applications Intern',
     period: 'June 2025 – July 2025',
     location: 'Chennai, India',
+    linkedinUrl: 'https://lnkd.in/p/gq4M-GUK',
     details: [
       'Maintained internal web dashboards for operational teams.',
       'Performed software testing, debugging, and defect resolution.',
@@ -130,13 +220,7 @@ const education = [
     institution: "St. Antony's Matriculation Higher Secondary School",
     qualification: 'Secondary Education – General Studies',
     location: 'Chennai, Tamil Nadu, India',
-    period: 'Completed: 2020',
-    icon: faSchool,
-  },
-  {
-    institution: 'Christ Nursery and Primary School',
-    qualification: 'Primary Education',
-    location: 'Chennai, Tamil Nadu, India',
+    period: 'Completed: 2021',
     icon: faSchool,
   },
 ];
@@ -151,6 +235,7 @@ const projects = [
       'Integrated Google Gemini for vision, SmolVLM for video, and Sarvam AI for voice. Secure JWT and Twilio OTP authentication supports scalable multiuser access.',
     icon: faShoppingBasket,
     theme: 'rusi',
+    githubUrl: 'https://github.com/Thirunavukarasu21/RUSI-AI',
     highlights: ['~92% ingredient detection accuracy', '40% less lookup time', '30% better auth reliability'],
     technologies: ['FastAPI', 'React', 'MongoDB', 'Google Gemini', 'Sarvam AI', 'SmolVLM', 'JWT', 'Twilio OTP'],
   },
@@ -163,6 +248,7 @@ const projects = [
       'Implemented data structures, algorithms, and REST APIs to evaluate borrower risk and generate credit scores, enabling faster lending decisions.',
     icon: faCoins,
     theme: 'altcred',
+    githubUrl: 'https://github.com/Thirunavukarasu21/Altcred',
     highlights: ['94% loan eligibility classification accuracy', '42% less manual assessment time'],
     technologies: ['Python', 'Flask', 'SQLite', 'REST APIs'],
   },
@@ -184,18 +270,23 @@ const achievements = [
   {
     title: 'Research Paper',
     detail: 'Co-authored and presented “Intelligent Behavioral Honeypot Framework for Adaptive Cyber Defense” at PEACE 2026; accepted for Scopus-indexed publication.',
+    linkedinUrl: 'https://lnkd.in/p/g5GG3hxG',
   },
   {
     title: 'Smart India Hackathon (SIH) 2024',
-    detail: 'Top 50 Recognition at Sri Venkateswara College of Engineering (SVCE); recognized among the Top 50 participants at SVCE.',
+    detail: 'Recognized among the Top 50 participants at Sri Venkateswara College of Engineering (SVCE) during the Smart India Hackathon (SIH) 2024 internal selection.',
+    certificateUrl: '/sih-2024-certificate.pdf',
   },
   {
     title: 'Ethical Hacking',
-    detail: 'NPTEL, IIT Madras (2024).',
+    detail: 'NPTEL, IIT Madras (2025).',
+    certificateUrl: '/ethical-hacking-certificate.pdf',
+    certificateLabel: 'View certificate',
   },
   {
     title: 'Network Security Essentials',
     detail: 'Infosys Springboard (2026).',
+    certificateUrl: '/infosys-network-security-certificate.pdf',
   },
 ];
 
@@ -559,6 +650,18 @@ export default function App() {
                   <ul className="detail-list">
                     {item.details.map((detail) => <li key={detail}>{detail}</li>)}
                   </ul>
+                  {item.linkedinUrl && (
+                    <a
+                      className="experience-link"
+                      href={item.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View the ${item.company} internship post on LinkedIn`}
+                    >
+                      <FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />
+                      View LinkedIn post
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -589,9 +692,37 @@ export default function App() {
                   <ul className="project-highlights" aria-label="Project highlights">
                     {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
-                  <ul className="tag-list project-tags" aria-label="Technologies used">
-                    {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                  <ul className="tag-list project-tags" aria-label={`${project.name} technologies`}>
+                    {project.technologies.map((technology) => {
+                      const TechnologyIcon = projectTechnologyIcons[technology];
+                      return (
+                        <li className="project-tech-item" data-tooltip={technology} key={technology}>
+                          <span
+                            className="project-tech-icon"
+                            role="img"
+                            aria-label={technology}
+                            title={technology}
+                            tabIndex={0}
+                            style={{ color: projectTechnologyColors[technology] }}
+                          >
+                            <TechnologyIcon />
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
+                  {project.githubUrl && (
+                    <a
+                      className="project-link"
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.name} source code on GitHub`}
+                    >
+                      <FontAwesomeIcon icon={faGithub} aria-hidden="true" />
+                      View on GitHub
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -606,6 +737,30 @@ export default function App() {
                 <div>
                   <h3>{achievement.title}</h3>
                   <p>{achievement.detail}</p>
+                  {achievement.linkedinUrl && (
+                    <a
+                      className="achievement-link"
+                      href={achievement.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View the research paper announcement on LinkedIn"
+                    >
+                      <FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />
+                      View LinkedIn post
+                    </a>
+                  )}
+                  {achievement.certificateUrl && (
+                    <a
+                      className="achievement-link"
+                      href={achievement.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={achievement.certificateLabel || 'View certificate'}
+                    >
+                      <FontAwesomeIcon icon={faAward} aria-hidden="true" />
+                      {achievement.certificateLabel || 'View certificate'}
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -652,7 +807,7 @@ export default function App() {
               <p>I&apos;d love to hear what you&apos;re working on. Reach out and let&apos;s connect.</p>
               <a
                 className="button button--primary"
-                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=santhosh21.tr.thiru%40gmail.com&amp;su=Portfolio%20Inquiry%20%E2%80%93%20Thirunavukarasu"
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=thirunavukarasutr21%40gmail.com&amp;su=Portfolio%20Inquiry%20%E2%80%93%20Thirunavukarasu"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -660,13 +815,9 @@ export default function App() {
               </a>
             </div>
             <div className="contact-links">
-              <a href="mailto:santhosh21.tr.thiru@gmail.com">
+              <a href="mailto:thirunavukarasutr21@gmail.com">
                 <span className="contact-icon"><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /></span>
-                <span><small>Email</small>santhosh21.tr.thiru@gmail.com</span>
-              </a>
-              <a href="tel:9363094921">
-                <span className="contact-icon"><FontAwesomeIcon icon={faPhone} aria-hidden="true" /></span>
-                <span><small>Phone</small>+91 9363094921</span>
+                <span><small>Email</small>thirunavukarasutr21@gmail.com</span>
               </a>
               <div className="contact-location">
                 <span className="contact-icon"><FontAwesomeIcon icon={faLocationDot} aria-hidden="true" /></span>
