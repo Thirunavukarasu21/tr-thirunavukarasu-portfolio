@@ -256,12 +256,12 @@ const projects = [
     name: 'SocialSage',
     subtitle: 'AI-Powered Community Analytics Dashboard',
     description:
-      'Designed interactive D3.js visualizations to analyze GPA trends, eligibility criteria, and employee academic history.',
+      'Developed responsive React interfaces for an AI-powered analytics dashboard with real-time metrics and interactive network graph visualizations.',
     detail:
-      'Enabled 30% faster identification of qualified candidates through dynamic filtering and data-driven graphs. Integrated a Gemini-based AI chatbot and validated functionality through iterative unit testing.',
+      'Built interactive D3.js visualizations and integrated a Gemini-powered chatbot to deliver AI-driven responses and improve user interaction.',
     icon: faChartLine,
     theme: 'socialsage',
-    highlights: ['30% faster candidate identification', 'Gemini-based AI chatbot'],
+    highlights: ['Real-time metrics', 'Interactive network graphs', 'Gemini-powered chatbot'],
     technologies: ['React', 'D3.js', 'Gemini API', 'JavaScript', 'REST APIs'],
   },
 ];
@@ -279,7 +279,7 @@ const achievements = [
   },
   {
     title: 'Ethical Hacking',
-    detail: 'NPTEL, IIT Madras (2025).',
+    detail: 'NPTEL, IIT Madras (2024).',
     certificateUrl: '/ethical-hacking-certificate.pdf',
     certificateLabel: 'View certificate',
   },
