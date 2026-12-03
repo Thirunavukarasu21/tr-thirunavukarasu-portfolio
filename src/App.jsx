@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faArrowDown,
@@ -10,8 +10,11 @@ import {
   faCloud,
   faCode,
   faCoins,
+  faCompress,
   faDatabase,
   faEnvelope,
+  faExpand,
+  faEye,
   faGraduationCap,
   faLaptopCode,
   faLocationDot,
@@ -109,7 +112,7 @@ const experience = [
 const education = [
   {
     institution: 'Sri Venkateswara College of Engineering',
-    qualification: 'B.E. – Computer Science and Engineering',
+    qualification: 'Bachelor of Engineering (B.E.) in Computer Science and Engineering',
     location: 'Chennai, Tamil Nadu, India',
     period: '2023–2027',
     cgpa: '7.53/10',
@@ -117,21 +120,22 @@ const education = [
   },
   {
     institution: "St. Antony's Matriculation Higher Secondary School",
-    qualification: 'Higher Secondary Education – Mathematics with Computer Science (Classes XI–XII)',
+    qualification: 'Higher Secondary Education – Mathematics with Computer Science',
     location: 'Chennai, Tamil Nadu, India',
     period: '2022–2023',
-    score: '70.67/100',
+    academicScore: '70.67/100',
     icon: faSchool,
   },
   {
     institution: "St. Antony's Matriculation Higher Secondary School",
-    qualification: 'Secondary Education – General Studies (Classes VI–X)',
+    qualification: 'Secondary Education – General Studies',
     location: 'Chennai, Tamil Nadu, India',
+    period: 'Completed: 2020',
     icon: faSchool,
   },
   {
     institution: 'Christ Nursery and Primary School',
-    qualification: 'Primary Education – Pre-KG to Class V',
+    qualification: 'Primary Education',
     location: 'Chennai, Tamil Nadu, India',
     icon: faSchool,
   },
@@ -182,8 +186,8 @@ const achievements = [
     detail: 'Co-authored and presented “Intelligent Behavioral Honeypot Framework for Adaptive Cyber Defense” at PEACE 2026; accepted for Scopus-indexed publication.',
   },
   {
-    title: 'Smart India Hackathon 2024',
-    detail: 'Internal Hackathon Winner.',
+    title: 'Smart India Hackathon (SIH) 2024',
+    detail: 'Top 50 Recognition at Sri Venkateswara College of Engineering (SVCE); recognized among the Top 50 participants at SVCE.',
   },
   {
     title: 'Ethical Hacking',
@@ -232,6 +236,68 @@ export default function App() {
   ));
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [resumeFullscreen, setResumeFullscreen] = useState(false);
+  const resumeDialogRef = useRef(null);
+  const resumeTriggerRef = useRef(null);
+  const resumeWasOpenRef = useRef(false);
+
+  const openResume = () => {
+    setResumeOpen(true);
+  };
+
+  const closeResume = () => {
+    setResumeOpen(false);
+    setResumeFullscreen(false);
+  };
+
+  useEffect(() => {
+    if (resumeOpen) {
+      resumeWasOpenRef.current = true;
+      resumeDialogRef.current?.focus();
+    } else if (resumeWasOpenRef.current) {
+      resumeWasOpenRef.current = false;
+      resumeTriggerRef.current?.focus();
+    }
+  }, [resumeOpen]);
+
+  useEffect(() => {
+    if (!resumeOpen) return undefined;
+
+    const handleResumeKeys = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeResume();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = resumeDialogRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), iframe',
+      );
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+      const activeElement = document.activeElement;
+
+      if (
+        event.shiftKey
+        && (activeElement === firstElement || activeElement === resumeDialogRef.current)
+      ) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (
+        !event.shiftKey
+        && (activeElement === lastElement || activeElement === resumeDialogRef.current)
+      ) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleResumeKeys);
+    return () => document.removeEventListener('keydown', handleResumeKeys);
+  }, [resumeOpen]);
 
   useEffect(() => {
     window.localStorage.setItem('portfolio-theme', theme);
@@ -397,9 +463,15 @@ export default function App() {
               <a className="button button--primary" href="#projects">
                 View projects <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
               </a>
-              <a className="button button--secondary" href="/resume.pdf" download="Thirunavukarasu_Resume.pdf">
-                Download resume <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
-              </a>
+              <button
+                className="button button--secondary"
+                type="button"
+                onClick={openResume}
+                aria-haspopup="dialog"
+                ref={resumeTriggerRef}
+              >
+                View resume <FontAwesomeIcon icon={faEye} aria-hidden="true" />
+              </button>
             </div>
             <ProfileLinks />
           </div>
@@ -563,7 +635,7 @@ export default function App() {
                     <div className="education-meta">
                       {item.period && <span>{item.period}</span>}
                       {item.cgpa && <span>CGPA <strong>{item.cgpa}</strong></span>}
-                      {item.score && <span>Score <strong>{item.score}</strong></span>}
+                      {item.academicScore && <span>Academic Score <strong>{item.academicScore}</strong></span>}
                     </div>
                   </div>
                 </div>
@@ -611,6 +683,59 @@ export default function App() {
           <a className="back-to-top" href="#home">Back to top <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" /></a>
         </footer>
       </main>
+      {resumeOpen && (
+        <div
+          className={`resume-overlay${resumeFullscreen ? ' resume-overlay--fullscreen' : ''}`}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeResume();
+          }}
+        >
+          <div
+            className={`resume-dialog${resumeFullscreen ? ' resume-dialog--fullscreen' : ''}`}
+            ref={resumeDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="resume-dialog-title"
+            tabIndex="-1"
+          >
+            <div className="resume-dialog__header">
+              <div>
+                <p className="eyebrow">PORTFOLIO</p>
+                <h2 id="resume-dialog-title">Resume</h2>
+              </div>
+              <div className="resume-dialog__actions">
+                <button
+                  className="resume-dialog__icon-button"
+                  type="button"
+                  onClick={() => setResumeFullscreen((fullscreen) => !fullscreen)}
+                  aria-label={resumeFullscreen ? 'Exit full-screen view' : 'View resume full screen'}
+                  aria-pressed={resumeFullscreen}
+                >
+                  <FontAwesomeIcon icon={resumeFullscreen ? faCompress : faExpand} aria-hidden="true" />
+                </button>
+                <button
+                  className="resume-dialog__icon-button"
+                  type="button"
+                  onClick={closeResume}
+                  aria-label="Close resume viewer"
+                >
+                  <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <div className="resume-viewer">
+              <p className="resume-viewer__hint">
+                Use the PDF controls to navigate pages and adjust the zoom.
+              </p>
+              <iframe
+                className="resume-viewer__frame"
+                src="/resume.pdf#toolbar=1&navpanes=0&view=FitH"
+                title="Resume PDF viewer"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

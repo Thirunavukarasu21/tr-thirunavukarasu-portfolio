@@ -7,7 +7,7 @@ A responsive portfolio for a **Full-Stack Developer | AI Engineer**, built with 
 - **Responsive** layout with active section navigation and a mobile menu
 - **Dark and light themes**
 - **Resume-based** skills, experience, projects, achievements, and education
-- **Resume (PDF)** download using the latest uploaded resume
+- **Resume (PDF)** viewing in an embedded viewer
 - **Subtle gradients**, glass-style cards, and reduced-motion support
 
 ## Run locally
@@ -93,7 +93,7 @@ Use **Vercel** or **Netlify** if you want a custom domain and automatic deploys 
 ## Customize
 
 - **Portfolio content and profile links**: Update the data and profile link constants in `src/App.jsx`.
-- **Resume**: Replace `public/resume.pdf` to update the downloadable resume.
+- **Resume**: Replace `public/resume.pdf` to update the embedded resume.
 
 # My Portfolio
 Built with Vite and Tailwind CSS
