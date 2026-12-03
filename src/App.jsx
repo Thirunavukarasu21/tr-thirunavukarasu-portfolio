@@ -323,7 +323,7 @@ function Section({ id, title, eyebrow, children, className = '' }) {
 
 export default function App() {
   const [theme, setTheme] = useState(() => (
-    window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
+    window.localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
   ));
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
