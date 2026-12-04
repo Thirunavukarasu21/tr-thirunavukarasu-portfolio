@@ -261,6 +261,7 @@ const projects = [
       'Built interactive D3.js visualizations and integrated a Gemini-powered chatbot to deliver AI-driven responses and improve user interaction.',
     icon: faChartLine,
     theme: 'socialsage',
+    githubUrl: 'https://github.com/Thirunavukarasu21/SocialSage',
     highlights: ['Real-time metrics', 'Interactive network graphs', 'Gemini-powered chatbot'],
     technologies: ['React', 'D3.js', 'Gemini API', 'JavaScript', 'REST APIs'],
   },
