@@ -205,7 +205,7 @@ const education = [
     qualification: 'Bachelor of Engineering (B.E.) in Computer Science and Engineering',
     location: 'Chennai, Tamil Nadu, India',
     period: '2023–2027',
-    cgpa: '7.53/10',
+    cgpa: '7.59/10',
     icon: faGraduationCap,
   },
   {
